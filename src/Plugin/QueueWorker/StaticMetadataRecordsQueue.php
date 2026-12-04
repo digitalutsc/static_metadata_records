@@ -149,7 +149,7 @@ class StaticMetadataRecordsQueue extends QueueWorkerBase {
         $node->save();
       }
     }
-    catch (Exception $e) {
+    catch (\Exception $e) {
       \Drupal::logger('static_metadata_records')->error("Queue processing failed for node $nid: " . $e->getMessage());
     }
     finally {

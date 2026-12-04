@@ -44,12 +44,6 @@ class HooksTest extends BrowserTestBase {
   protected $defaultTheme = 'olivero';
 
   /**
-   * {@inheritdoc}
-   */
-  // phpcs:ignore -- Do not disable strict config schema checking in tests.
-  protected $strictConfigSchema = FALSE;
-
-  /**
    * A user with permission to administer site configuration.
    *
    * @var \Drupal\user\UserInterface

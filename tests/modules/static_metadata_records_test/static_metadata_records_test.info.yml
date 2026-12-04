@@ -1,0 +1,8 @@
+name: 'Static Metadata Records test'
+type: module
+description: 'Support module for the Static Metadata Records tests.'
+package: Testing
+core_version_requirement: ^10 || ^11
+hidden: true
+dependencies:
+  - jwt:jwt

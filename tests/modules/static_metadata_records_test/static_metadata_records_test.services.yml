@@ -1,0 +1,6 @@
+services:
+  static_metadata_records_test.jwt_generate_subscriber:
+    class: Drupal\static_metadata_records_test\EventSubscriber\JwtGenerateSubscriber
+    arguments: ['@current_user', '@state']
+    tags:
+      - { name: event_subscriber }

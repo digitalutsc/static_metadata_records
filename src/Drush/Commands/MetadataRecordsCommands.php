@@ -69,7 +69,9 @@ class MetadataRecordsCommands extends DrushCommands {
     $count = 0;
 
     // Read the csv file and add the data to the queue.
-    while (($data = fgetcsv($handle)) !== FALSE) {
+    // The escape character is passed explicitly (PHP 8.4 deprecates relying
+    // on its default); it is the default, so parsing is unchanged.
+    while (($data = fgetcsv($handle, NULL, ',', '"', '\\')) !== FALSE) {
       // Check whether current line has data.
       if (empty($data) || !isset($data[0])) {
         \Drupal::logger('static_metadata_records')->warning("Empty or invalid CSV line. Skipping to next line.");

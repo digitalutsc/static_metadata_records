@@ -43,7 +43,7 @@ class DCExtractor implements MetadataExtractorInterface {
         return NULL;
       }
       if ($response->getStatusCode() !== 200) {
-        \Drupal::logger('static_metadata_records')->error("HTTP request failed for node $nid. \nStatus: $response->getStatusCode() - $response->getReasonPhrase().");
+        \Drupal::logger('static_metadata_records')->error("HTTP request failed for node $nid. \nStatus: {$response->getStatusCode()} - {$response->getReasonPhrase()}.");
         return NULL;
       }
 
@@ -51,8 +51,8 @@ class DCExtractor implements MetadataExtractorInterface {
 
       return $this->parseBody($body);
     }
-    catch (Exception $e) {
-      \Drupal::logger('static_metadata_records')->error("Exception in DC Records for node $nid. \nError: $e->getMessage().");
+    catch (\Exception $e) {
+      \Drupal::logger('static_metadata_records')->error("Exception in DC Records for node $nid. \nError: {$e->getMessage()}.");
       return NULL;
     }
   }
@@ -76,6 +76,9 @@ class DCExtractor implements MetadataExtractorInterface {
 
     // Disable libxml errors and allow user to get error information as needed.
     libxml_use_internal_errors(TRUE);
+    // Drop errors left over from earlier documents (e.g. the previous
+    // response), so that only this body's errors are checked below.
+    libxml_clear_errors();
     if (simplexml_load_string($body) === FALSE) {
       // phpcs:ignore -- Line exceeds 80 characters.
       // \Drupal::logger('static_metadata_records')->error("Invalid XML for node $nid.");
